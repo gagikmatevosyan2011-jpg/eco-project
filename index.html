@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Էկոհամակարգերի Վերլուծություն | Թվային Տարբերակ</title>
+    <!-- Tailwind CSS-ի միացում ոճավորման համար -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Ժամանակակից շրիֆտի միացում -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200;400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #050505;
+            color: #e5e5e5;
+            overflow-x: hidden;
+        }
+        /* Bento Card ոճը */
+        .bento-card {
+            background: rgba(15, 15, 15, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(15px);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .bento-card:hover {
+            border-color: rgba(34, 197, 94, 0.4);
+            transform: translateY(-8px);
+            background: rgba(22, 22, 22, 0.9);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+ 
+        
+        /* Հետնանկարի էֆեկտներ */
+        .bg-mesh {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: 
+                radial-gradient(circle at 10% 20%, #162216 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, #1a1a2e 0%, transparent 40%),
+                #050505;
+            z-index: -1;
+        }
+        .section-label {
+            font-size: 10px;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: #4ade80;
+            margin-bottom: 1rem;
+            display: block;
+        }
+        /* Անիմացիաներ */
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-up {
+            animation: slideUp 1s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="p-4 md:p-12">
+    <div class="bg-mesh"></div>
+
+    <div class="max-w-7xl mx-auto">
+        <!-- Hero Section -->
+        <header class="mb-24 animate-up text-left border-l-2 border-white/10 pl-8">
+            <span class="section-label">խնդրում ենք կայքն ուսումնասիրել հորիզոնական դիրքով</span>
+            <h1 class="text-6xl md:text-8xl font-bold mb-8 gradient-text tracking-tight">
+                Էկոհամակարգեր
+            </h1>
+            <p class="text-gray-400 max-w-3xl text-xl font-light leading-relaxed">
+                Մանրամասն համեմատական դիտարկում բնական ինքնակարգավորվող կենսահամակարգերի և մարդու կողմից նախագծված արհեստական միջավայրերի միջև։
+            </p>
+        </header>
+
+        <!-- Main Bento Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 animate-up" style="animation-delay: 0.2s">
+            
+            <!-- 1. Origin & Development -->
+            <div class="md:col-span-2 bento-card p-10 rounded-[2.5rem] flex flex-col justify-between overflow-hidden relative">
+                <div class="relative z-10">
+                    <span class="section-label text-white/40">ծագումը</span>
+                    <h3 class="text-3xl font-bold mb-6 italic text-white">Ձևավորման Մեխանիզմներ</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
+                        <div>
+                            <h4 class="text-green-400 font-bold mb-2">Բնական</h4>
+                            <p class="text-sm text-gray-400 leading-relaxed">Առաջանում է հարյուրավոր տարիների բնական գործունեության արդյունքում։ Տեսակները հարմարվում են միմյանց բնական ընտրության միջոցով։</p>
+                        </div>
+                        <div>
+                            <h4 class="text-blue-400 font-bold mb-2">Արհեստական</h4>
+                            <p class="text-sm text-gray-400 leading-relaxed">Ստեղծվում է ինժեներական ճշգրտությամբ։ Տեսակների կազմը որոշվում է մարդու տնտեսական կամ գեղագիտական կարիքներով։</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="absolute -right-20 -bottom-20 w-64 h-64 bg-green-500/5 blur-[100px] rounded-full"></div>
+            </div>
+
+            <!-- 2. Visual Box with Image -->
+            <div class="md:col-span-2 bento-card rounded-[2.5rem] relative overflow-hidden group">
+                <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&q=80&w=1500" 
+                     alt="Բնական անտառ" 
+                     class="absolute inset-0 w-full h-full object-cover opacity-50 group-hover:scale-110 transition-transform duration-1000">
+                <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"></div>
+                <div class="absolute bottom-10 left-10">
+                    <h3 class="text-4xl font-bold text-white">Կենսոլորտի <br>Կայունություն</h3>
+                </div>
+            </div>
+
+            <!-- 3. Energy Flow Analysis -->
+            <div class="md:col-span-3 bento-card p-10 rounded-[2.5rem]">
+                <span class="section-label">Էներգետիկ Հաշվեկշիռ</span>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mt-4">
+                    <div class="space-y-4">
+                        <h4 class="text-xl font-bold text-gray-200 uppercase tracking-tighter">Էներգիայի Աղբյուր</h4>
+                        <p class="text-sm text-gray-400 leading-relaxed">Բնականում միայն արևն է։ Արհեստականում՝ արև + վառելիք, էլեկտրաէներգիա և ֆիզիկական աշխատանք։</p>
+                    </div>
+                    <div class="space-y-4 border-l border-white/10 md:pl-12">
+                        <h4 class="text-xl font-bold text-gray-200 uppercase tracking-tighter">Օգտակար Գործողություն</h4>
+                        <p class="text-sm text-gray-400 leading-relaxed">Բնական համակարգերը ծախսում են էներգիան սեփական կայունության համար։ Արհեստականները՝ բերքատվության։</p>
+                    </div>
+                    <div class="space-y-4 border-l border-white/10 md:pl-12">
+                        <h4 class="text-xl font-bold text-gray-200 uppercase tracking-tighter">Թափոնների  արտանետում</h4>
+                        <p class="text-sm text-gray-400 leading-relaxed">Բնականում թափոններ չկան, ամեն ինչ վերամշակվում է։ Արհեստականում թափոնները կուտակվում են և աղտոտում միջավայրը։</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. Quick Statistics Box -->
+            <div class="bento-card p-8 rounded-[2.5rem] flex flex-col justify-center bg-white/5">
+                <div class="text-center">
+                    <div class="text-5xl font-bold text-green-500 mb-2">99%</div>
+                    <div class="text-[10px] text-gray-500 uppercase">Ինքնավարություն (Բնական)</div>
+                </div>
+                <div class="mt-8 pt-8 border-t border-white/10 text-center">
+                    <div class="text-5xl font-bold text-blue-500 mb-2"><10%</div>
+                    <div class="text-[10px] text-gray-500 uppercase">Ինքնավարություն (Արհեստական)</div>
+                </div>
+            </div>
+
+            <!-- 5. Full Matrix Table -->
+            <div class="md:col-span-4 bento-card overflow-hidden rounded-[3rem]">
+                <div class="p-10 border-b border-white/10 bg-white/5">
+                    <h3 class="text-3xl font-bold text-white">Համեմատության Աղյուսակ</h3>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left min-w-[800px]">
+                        <thead class="bg-white/5 text-[10px] uppercase tracking-[0.2em] text-gray-500">
+                            <tr>
+                                <th class="p-8">Ցուցանիշ</th>
+                                <th class="p-8">Բնական (Անտառ, Օվկիանոս)</th>
+                                <th class="p-8">Արհեստական (Ագրոցենոզ, Քաղաք)</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-sm divide-y divide-white/5">
+                            <tr class="hover:bg-white/5 transition-colors">
+                                <td class="p-8 font-bold text-gray-300">Սննդային շղթաներ</td>
+                                <td class="p-8 text-gray-400 leading-relaxed">Բարդ, բազմաստիճան և ճյուղավորված։ Մի տեսակի անհետացումը չի քայքայում համակարգը։</td>
+                                <td class="p-8 text-gray-400 leading-relaxed">Պարզ և կարճ շղթաներ։ Մեկ օղակի վնասումը բերում է ամբողջական կոլապսի։</td>
+                            </tr>
+                            <tr class="hover:bg-white/5 transition-colors">
+                                <td class="p-8 font-bold text-gray-300">Տեսակների ընտրություն</td>
+                                <td class="p-8 text-gray-400 leading-relaxed">Բնական ընտրություն՝ գոյության պայքարի միջոցով։ Գոյատևում են ամենահարմարվածները։</td>
+                                <td class="p-8 text-gray-400 leading-relaxed">Արհեստական ընտրություն։ Մարդը պահպանում է միայն իրեն ձեռնտու հատկանիշները։</td>
+                            </tr>
+                            <tr class="hover:bg-white/5 transition-colors">
+                                <td class="p-8 font-bold text-gray-300">Նյութափոխանակություն</td>
+                                <td class="p-8 text-gray-400 leading-relaxed">Փակ շրջապտույտ։ Նյութերը մնում են համակարգում (օրգանական մնացորդների քայքայում)։</td>
+                                <td class="p-8 text-gray-400 leading-relaxed">Բաց շրջապտույտ։ Նյութերի մեծ մասը հեռացվում է բերքի տեսքով։ Պահանջվում է պարարտացում։</td>
+                            </tr>
+                            <tr class="hover:bg-white/5 transition-colors">
+                                <td class="p-8 font-bold text-gray-300">Կառավարում</td>
+                                <td class="p-8 text-gray-400 leading-relaxed">Ինքնակառավարվող (Հոմեոստազ)։ Հավասարակշռությունը պահպանվում է ավտոմատ։</td>
+                                <td class="p-8 text-gray-400 leading-relaxed">Արտաքին կառավարում։ Առանց մարդու վերահսկողության վերածվում են բնականի կամ ոչնչանում։</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 6. Examples Grid -->
+            <div class="md:col-span-2 bento-card p-10 rounded-[2.5rem]">
+                <h4 class="text-xl font-bold mb-6 text-green-400 uppercase tracking-widest">Բնականի Օրինակներ</h4>
+                <div class="space-y-4">
+                    <div class="flex justify-between items-center p-4 bg-white/5 rounded-2xl border border-white/5">
+                        <span class="text-gray-200">Տրոպիկական Անտառ</span>
+                        <span class="text-[10px] text-green-500 border border-green-500/30 px-2 py-1 rounded">Բարդ Կառուցվածք</span>
+                    </div>
+                    <div class="flex justify-between items-center p-4 bg-white/5 rounded-2xl border border-white/5">
+                        <span class="text-gray-200">Բարձրալեռնային Լիճ</span>
+                        <span class="text-[10px] text-green-500 border border-green-500/30 px-2 py-1 rounded">Ինքնամաքրվող</span>
+                    </div>
+                    <div class="flex justify-between items-center p-4 bg-white/5 rounded-2xl border border-white/5">
+                        <span class="text-gray-200">Կյանքն Օվկիանոսի Հատակին</span>
+                        <span class="text-[10px] text-green-500 border border-green-500/30 px-2 py-1 rounded">Բարձր Բազմազանություն</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="md:col-span-2 bento-card p-10 rounded-[2.5rem]">
+                <h4 class="text-xl font-bold mb-6 text-blue-400 uppercase tracking-widest">Արհեստականի Օրինակներ</h4>
+                <div class="space-y-4">
+                    <div class="flex justify-between items-center p-4 bg-white/5 rounded-2xl border border-blue-500/10">
+                        <span class="text-gray-200">Ցորենի Դաշտ</span>
+                        <span class="text-[10px] text-blue-500 border border-blue-500/30 px-2 py-1 rounded">Ագրոցենոզ</span>
+                    </div>
+                    <div class="flex justify-between items-center p-4 bg-white/5 rounded-2xl border border-blue-500/10">
+                        <span class="text-gray-200">Տնային Ակվարիում</span>
+                        <span class="text-[10px] text-blue-500 border border-blue-500/30 px-2 py-1 rounded">Միկրոհամակարգ</span>
+                    </div>
+                    <div class="flex justify-between items-center p-4 bg-white/5 rounded-2xl border border-blue-500/10">
+                        <span class="text-gray-200">Ջերմոցային Տնտեսություն</span>
+                        <span class="text-[10px] text-blue-500 border border-blue-500/30 px-2 py-1 rounded">Տեխնիկական</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Quote Section -->
+        <div class="mt-32 text-center animate-up">
+            <h2 class="text-4xl font-light mb-8 italic text-gray-300">«Բնությունը չունի թափոններ, այն ունի միայն փոխակերպումներ»</h2>
+            <div class="h-[1px] w-40 bg-white/10 mx-auto"></div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="mt-32 pb-12 border-t border-white/5 pt-12 flex flex-col md:flex-row justify-between items-center gap-8">
+            <div class="text-left">
+                <p class="text-[10px] tracking-[0.3em] text-gray-500 uppercase">Թվային Կրթական Նախագիծ</p>
+                <p class="text-sm text-gray-400 mt-2 italic">Էկոլոգիական վերլուծության հեղինակային տարբերակ</p>
+            </div>
+            <div class="flex gap-4">
+                <div class="px-4 py-2 bg-white/5 rounded-full text-[10px] border border-white/10 uppercase text-gray-500">v2.5 Full Content</div>
+                <div class="px-4 py-2 bg-white/5 rounded-full text-[10px] border border-white/10 uppercase text-gray-500">Premium Design</div>
+            </div>
+        </footer>
+    </div>
+</body>
+</html>
